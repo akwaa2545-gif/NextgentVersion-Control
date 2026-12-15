@@ -4,6 +4,36 @@ Manage Android scanner releases and first-time QR activation on an internal Wind
 
 This repository contains the dashboard and its companion services. The Android application, signed APKs, production network settings, operator keys, private links and database profiles stay outside this repository.
 
+## System layout
+
+[Open the technical guide and all six diagrams](docs/NextGen-System-Architecture.md) for scanning, database access, QR activation, releases and the build 7 idle timer. The [Android scanner source](https://github.com/akwaa2545-gif/TokinScanner-Nextgen) lives in its own repository.
+
+```mermaid
+flowchart TB
+    PC["Release PC<br/>Signed APK"]
+    USER["Admin dashboard<br/>Browser or launcher"]
+    APP["KEYENCE BT-A500<br/>NextGen on Wi-Fi"]
+
+    subgraph WIN["Private Windows server"]
+        DROP["Staging folder"]
+        WEB["TokinAdmin<br/>QR and publishing"]
+        OTA["TokinNextGenOTA<br/>Manifest and APKs"]
+        DROP -->|Verify| WEB
+        WEB -->|Publish| OTA
+    end
+
+    PC -->|SFTP 22| DROP
+    USER --->|HTTPS 8443| WEB
+    APP --->|Activate and report| WEB
+    APP -->|Install and update| OTA
+    APP -->|TCP 1433| DB[("SQL Server<br/>Production and Warehouse")]
+    classDef main fill:#103964,color:#fff,stroke:#103964
+    classDef data fill:#e3f4ef,color:#0b4b42,stroke:#448d85
+    class APP main
+    class DB data
+    style WIN fill:#f0f6ff,stroke:#86a3c3,color:#133859
+```
+
 ## Build and test on Windows
 
 Use 64-bit Windows with Windows PowerShell 5.1, .NET Framework 4.8, Node.js 22 or later, npm, Microsoft Edge and the WebView2 Runtime. The launcher also needs the Microsoft.Web.WebView2 NuGet package at version `1.0.4370.26` in the user NuGet cache. Pass `-WebView2Path` to the client build if the package is elsewhere.
