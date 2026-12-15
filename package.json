@@ -1,0 +1,17 @@
+{
+  "name": "nextgen-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline web assets and browser tests for NextGen Admin",
+  "scripts": {
+    "build": "node ui/build.cjs",
+    "test": "npm run build && node ui/test.cjs && node ui/link-test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "qrcode-terminal": "0.12.0"
+  }
+}

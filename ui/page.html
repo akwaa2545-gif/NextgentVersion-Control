@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><title>TOKIN · NextGen Admin</title><style>/*STYLES*/</style></head>
+<body class="connecting">
+<div id="shade" data-action="menu"></div>
+<aside>
+<div class="brand"><img src="TOKEN_LOGO" alt="TOKIN, a YAGEO company"><button class="iconbtn close-side" aria-label="Close menu" data-action="menu" data-icon="x"></button></div>
+<nav aria-label="Main" id="nav"></nav>
+<button class="server" data-action="server"><span class="serverIcon" data-icon="server"></span><span><strong>OTA server <i class="online"></i></strong><small>10.20.10.10</small></span><span data-icon="chevron"></span></button>
+</aside>
+<div class="workspace">
+<header><button data-action="menu" class="iconbtn" id="menu" aria-label="Toggle menu" data-icon="panel"></button><span class="divide"></span><strong class="product">NextGen Admin</strong><span class="crumbArrow" data-icon="chevron"></span><span id="breadcrumb"></span>
+<div class="right"><button class="refresh" data-action="refresh" aria-label="Refresh"><span data-icon="refresh"></span>Refresh</button><button class="iconbtn bell read" aria-label="Notifications" data-action="notifications" data-icon="bell"></button><span class="divide"></span><button class="account" data-action="account" aria-label="Administrator menu"><span class="avatar">AD</span><strong>Administrator</strong><span data-icon="down"></span></button></div>
+</header>
+<div id="warning" role="alert" hidden></div><main id="view"><p role="status">Connecting to the OTA server...</p></main>
+</div>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog><div id="toast" role="status"></div>
+<script src="bundle.js"></script></body></html>
